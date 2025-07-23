@@ -1,0 +1,7 @@
+Pipfile.lock
+
+.ipynb_checkpoints/
+
+.env
+
+.DS_Store
