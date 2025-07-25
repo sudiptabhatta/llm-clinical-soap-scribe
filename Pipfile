@@ -10,6 +10,8 @@ langchain-community = "*"
 openai = "*"
 langchain-openai = "*"
 python-dotenv = "*"
+pandas = "*"
+rouge = "*"
 
 [dev-packages]
 ipykernel = "*"
