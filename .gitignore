@@ -7,3 +7,7 @@ Pipfile.lock
 .DS_Store
 
 __pycache__/
+
+data/sumpubmed/
+
+data/test_llama_formatted.csv

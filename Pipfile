@@ -13,6 +13,8 @@ python-dotenv = "*"
 pandas = "*"
 rouge = "*"
 tqdm = "*"
+pinecone = "*"
+sentence-transformers = "*"
 
 [dev-packages]
 ipykernel = "*"
