@@ -1,9 +1,10 @@
 import os
-import pandas as pd
+from tqdm import tqdm
 from sentence_transformers import SentenceTransformer
 from pinecone import Pinecone
-from tqdm import tqdm
+from dotenv import load_dotenv
 
+load_dotenv()
 
 # load and prepare documents for RAG pipeline which returns a list of dictionaries.
 def ingest_pubmed_data(shorter_abstract_path: str, abstract_path: str) -> list[dict]:
@@ -28,18 +29,10 @@ def ingest_pubmed_data(shorter_abstract_path: str, abstract_path: str) -> list[d
 
 
 
-def embed_and_store_pubmed(data: list[dict], pinecone_api_key: str, pinecone_index_name: str, namespace: str = "pubmed") -> None:
-    # Initialize a Pinecone client with API key
-    pc = Pinecone(api_key=pinecone_api_key)
-
-    # Connect to an existing index
-    index = pc.Index(pinecone_index_name)
-
-    # Load the biomedical sentence embedding model
-    model = SentenceTransformer("pritamdeka/S-PubMedBERT-MS-MARCO")
-
+def embed_and_store_pubmed(data: list[dict], model, index, namespace: str = "pubmed") -> None:
     # Upsert data in batches for speed
     batch_size = 64
+
     for i in tqdm(range(0, len(data), batch_size)):
         # Get batch of data
         batch = data[i:i + batch_size]
@@ -58,7 +51,6 @@ def embed_and_store_pubmed(data: list[dict], pinecone_api_key: str, pinecone_ind
         # Format vectors for Pinecone upsert
         vectors = []
         for j in range(len(batch)):
-
             vector = {
                     "id": ids[j],
                     "values": embeddings[j],
@@ -72,3 +64,20 @@ def embed_and_store_pubmed(data: list[dict], pinecone_api_key: str, pinecone_ind
 
         # Upsert to Pinecone
         index.upsert(vectors=vectors, namespace=namespace)
+
+
+if __name__ == "__main__":
+    shorter_abstract_path = "../data/sumpubmed/shorter_abstract"
+    abstract_path = "../data/sumpubmed/abstract"
+    data = ingest_pubmed_data(shorter_abstract_path, abstract_path)
+
+    # Initialize a Pinecone client with API key
+    pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
+
+    # Connect to an existing index
+    index = pc.Index("pubmed-index")
+
+    # Load the biomedical sentence embedding model
+    embedding_model = SentenceTransformer("pritamdeka/S-PubMedBERT-MS-MARCO")
+
+    embed_and_store_pubmed(data=data, model=embedding_model, index=index)
