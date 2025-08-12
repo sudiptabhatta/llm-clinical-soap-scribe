@@ -37,16 +37,16 @@ def embed_and_store_pubmed(data: list[dict], model, index, namespace: str = "pub
         # Get batch of data
         batch = data[i:i + batch_size]
 
-        texts = []
+        long_summaries = []
         ids = []
-        summaries = []
+        short_summaries = []
         for item in batch:
-            texts.append(item["abstract"])
+            long_summaries.append(item["abstract"])
             ids.append(f"doc_{item['id']}")
-            summaries.append(item["shorter_abstract"])
+            short_summaries.append(item["shorter_abstract"])
 
         # Generate embeddings
-        embeddings = model.encode(texts)
+        embeddings = model.encode(short_summaries)
 
         # Format vectors for Pinecone upsert
         vectors = []
@@ -55,7 +55,7 @@ def embed_and_store_pubmed(data: list[dict], model, index, namespace: str = "pub
                     "id": ids[j],
                     "values": embeddings[j],
                     "metadata": {
-                        "summary": summaries[j],
+                        "summary": long_summaries[j],
                         "source": "sumpubmed"
                     }
                 }
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
 
     # Connect to an existing index
-    index = pc.Index("pubmed-index")
+    index = pc.Index("pubmed-data-index")
 
     # Load the biomedical sentence embedding model
     embedding_model = SentenceTransformer("pritamdeka/S-PubMedBERT-MS-MARCO")

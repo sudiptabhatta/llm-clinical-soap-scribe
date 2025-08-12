@@ -14,17 +14,16 @@ class BaseRAG:
             include_metadata=True,
             namespace=self.namespace,
         )
-
-        
-        shorter_abstracts = []
+    
+        abstracts = []
         for match in top_k_matches.get('matches', []):
             metadata = match.get('metadata', {})
-            shorter_abstract = metadata.get('summary', None)
-            print(match.get("id", "no id"))
-            if shorter_abstract:
-                shorter_abstracts.append(shorter_abstract)
+            abstract = metadata.get('summary', None)
+            if abstract:
+                abstracts.append(abstract)
         
-        return shorter_abstracts
+        return abstracts
+
 
 
     def create_baseline_rag_prompt_section(self, retrieval_contexts: list) -> str:
