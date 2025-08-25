@@ -15,6 +15,7 @@ rouge = "*"
 tqdm = "*"
 pinecone = "*"
 sentence-transformers = "*"
+tenacity = "*"
 
 [dev-packages]
 ipykernel = "*"
