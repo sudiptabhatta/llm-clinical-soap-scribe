@@ -61,5 +61,4 @@ class KeywordRetrieval:
         )    
     
         response = self.llm.invoke(formatted_messages)
-        print(response.content)
         return self.output_parser.parse(response.content)
