@@ -34,6 +34,22 @@ class SOAPGeneration:
         self.format_instructions = self.output_parser.get_format_instructions(only_json=True) # Gets JSON structure hints
 
     def generate_soap_from_transcript(self, transcript: str) -> dict:
+        """
+        Generate a structured SOAP note from a doctor-patient conversation transcript.
+        This method formats the input transcript using a predefined prompt template,
+        calls the configured LLM (GPT-4o) and parses the model's response into
+        a structured dictionary with the four SOAP components.
+
+        Args:
+            transcript (str): The raw text of the doctor-patient conversation.
+
+        Returns:
+            dict: A dictionary containing the SOAP note with the following keys:
+                - "Subjective" (str): Patient-reported symptoms and experiences.
+                - "Objective" (str): Clinician observations, vital signs, or test results.
+                - "Assessment" (str): The clinician's interpretation or diagnosis.
+                - "Plan" (str): Recommended treatment, follow-up, or next steps. 
+        """
         messages = self.prompt.format_messages(conversation=transcript, format_instructions=self.format_instructions)
 
         # llm call

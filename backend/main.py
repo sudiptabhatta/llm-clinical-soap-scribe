@@ -9,5 +9,14 @@ soap_generation = SOAPGeneration(openai_key=get_llm_api_key())
 
 @app.post("/generate-soap", response_model=SoapResponse)
 def generate_soap_note(request: TranscriptRequest) -> SoapResponse:
+    """
+    Generate a structured soap note from a raw transcript.
+
+    Args:
+        request (TranscriptRequest): Input containing the doctor-patient transcript.
+
+    Returns:
+        SoapResponse: A validated SOAP note with Subjective, Objective, Assessment, and Plan fields.
+    """
     soap_note = soap_generation.generate_soap_from_transcript(request.transcript)
     return SoapResponse(**soap_note) # take my dict, unpack it into keyword arguments, and validate/serialize it as a Pydantic model.
