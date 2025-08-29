@@ -16,6 +16,8 @@ tqdm = "*"
 pinecone = "*"
 sentence-transformers = "*"
 tenacity = "*"
+fastapi = "*"
+fastapi-cli = "*"
 
 [dev-packages]
 ipykernel = "*"
