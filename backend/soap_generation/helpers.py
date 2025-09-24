@@ -4,6 +4,13 @@ import os
 # Load environment variables from a .env file
 load_dotenv()
 
-def get_llm_api_key():
-    openai_key = os.getenv("OPENAI_API_KEY")
-    return openai_key
+# Define a class to encapsulate API key retrieval from environment variables
+class EnvAPIKeyRepository:
+    def get_openai_key(self) -> str:
+        return os.getenv("OPENAI_API_KEY")
+
+    def get_openrouter_key(self) -> str:
+        return os.getenv("OPENROUTER_API_KEY")
+
+    def get_pinecone_api_key(self) -> str:
+        return os.getenv("PINECONE_API_KEY")

@@ -7,7 +7,7 @@ class TranscriptRequest(BaseModel):
         transcript (str): The raw doctor-patient conversation text.
     """
     transcript: str
-
+    model_id: str
 
 class SoapResponse(BaseModel):
     """
