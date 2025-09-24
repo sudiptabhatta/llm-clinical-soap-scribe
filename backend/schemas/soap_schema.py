@@ -5,6 +5,7 @@ class TranscriptRequest(BaseModel):
     Schema for the transcript input.
     Attributes:
         transcript (str): The raw doctor-patient conversation text.
+        model_id (str): Identifier of the language model to use for SOAP note generation. Example values: "gpt-4o", "mistral".
     """
     transcript: str
     model_id: str

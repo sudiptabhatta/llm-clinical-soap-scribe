@@ -45,13 +45,17 @@ class SOAPGeneration:
 
     def generate_soap_from_transcript(self, transcript: str, model_id: str) -> dict:
         """
-        Generate a structured SOAP note from a doctor-patient conversation transcript.
-        This method formats the input transcript using a predefined prompt template,
-        calls the configured LLM (GPT-4o) and parses the model's response into
-        a structured dictionary with the four SOAP components.
+        Generate a structured SOAP note from a doctor-patient conversation transcript 
+        using an LLM with Retrieval-Augmented Generation (RAG)..
+        This Retrieves top-k relevant medical summaries from the Pinecone vector database
+        using the transcript as the query, formats the transcript together with the retrieved
+        context into a structured prompt, calls the specified LLM (GPT-4o via OpenAI or Mistral
+        via Ollama/OpenRouter), parses the model's output into a structured dictionary containing
+        the four SOAP components.
 
         Args:
             transcript (str): The raw text of the doctor-patient conversation.
+            model_id (str): The identifier for the LLM backend ("gpt-4o" or "mistral").
 
         Returns:
             dict: A dictionary containing the SOAP note with the following keys:

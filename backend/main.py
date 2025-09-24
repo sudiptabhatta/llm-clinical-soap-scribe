@@ -12,7 +12,7 @@ soap_generation = SOAPGeneration(openai_key=secrets_repo.get_openai_key(), openr
 @app.post("/generate-soap", response_model=SoapResponse)
 def generate_soap_note(request: TranscriptRequest) -> SoapResponse:
     """
-    Generate a structured soap note from a raw transcript.
+    Generate a structured soap note from a raw transcript using the selected model (e.g., GPT-4o or Mistral).
 
     Args:
         request (TranscriptRequest): Input containing the doctor-patient transcript.
