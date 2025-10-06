@@ -2,8 +2,23 @@ from fastapi import FastAPI
 from backend.schemas.soap_schema import TranscriptRequest, SoapResponse
 from backend.soap_generation.generate import SOAPGeneration
 from backend.soap_generation.helpers import EnvAPIKeyRepository
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",  # Optional — some browsers resolve differently
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,  # list of allowed origins
+    allow_credentials=True,
+    allow_methods=["*"],    # allow all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],    # allow all headers
+)
+
 
 secrets_repo = EnvAPIKeyRepository()
 
