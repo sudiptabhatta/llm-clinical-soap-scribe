@@ -1,7 +1,7 @@
 import React from "react";
 import './App.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import TranscriptInput from "./pages/TranscriptInput";
+import SoapNoteGeneration from "./pages/SoapNoteGeneration";
 
 
 export default function App() {
@@ -9,7 +9,7 @@ export default function App() {
       <>
       <BrowserRouter>
           <Routes>
-            <Route path="/transcript-input" element={<TranscriptInput />} />
+            <Route path="/soapnote-generate" element={<SoapNoteGeneration />} />
           </Routes>
       </BrowserRouter>
     </>
