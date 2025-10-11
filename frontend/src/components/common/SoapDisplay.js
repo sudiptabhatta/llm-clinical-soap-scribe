@@ -1,6 +1,51 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import SoapSection from "./SoapSection";
 
 export default function SoapDisplay({ soapNote, handleNewNote }) {
+  // this state holds what is currently visible in each section which starts empty for all four.
+  const [displayedText, setDisplayedText] = useState({
+    Subjective: "",
+    Objective: "",
+    Assessment: "",
+    Plan: "",
+  });
+
+  // this state tracks progress.
+  const [currentSection, setCurrentSection] = useState("Subjective");
+
+  // it runs once when the soapnote arrives.
+  useEffect(() => {
+    const sections = ["Subjective", "Objective", "Assessment", "Plan"];
+    let sectionIndex = 0;
+
+    // one section at a time
+    const typeSection = () => {
+      const section = sections[sectionIndex]; // pick the current section by index
+      const words = soapNote[section]?.split(" ") || []; // split section's full text into words
+      let wordIndex = 0;
+
+      // typing interval
+      const interval = setInterval(() => {
+        // every 40s, it updates displayedText
+        setDisplayedText((prev) => ({
+          ...prev,
+          [section]: words.slice(0, wordIndex + 1).join(" "),
+        }));
+        wordIndex++;
+
+        if (wordIndex >= words.length) {
+          clearInterval(interval); // stops typing that section.
+          sectionIndex++;
+          if (sectionIndex < sections.length) {
+            setCurrentSection(sections[sectionIndex]);
+            setTimeout(typeSection, 500); // small delay before next section starts
+          }
+        }
+      }, 40); // typing speed (ms per word)
+    };
+
+    typeSection();
+  }, [soapNote]);
 
   return (
     <div className="max-w-4xl mx-auto py-8">
@@ -34,73 +79,35 @@ export default function SoapDisplay({ soapNote, handleNewNote }) {
           New Note
         </button>
       </div>
-      <section className="mb-6 rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-8 h-8 flex items-center justify-center bg-indigo-100 rounded-full">
-            <span className="text-indigo-600 text-lg">💬</span>
-          </div>
-          <div>
-            <h2 className="text-xl font-semibold text-gray-800">Subjective</h2>
-            <p className="text-sm text-gray-500">
-              Patient-reported symptoms and history
-            </p>
-          </div>
-        </div>
-        <p className="text-gray-700 mt-2 leading-relaxed">
-          {soapNote.Subjective}
-        </p>
-      </section>
 
-      <section className="mb-6 rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-8 h-8 flex items-center justify-center bg-green-100 rounded-full">
-            <span className="text-green-600 text-lg">✅</span>
-          </div>
-          <div>
-            <h2 className="text-xl font-semibold text-gray-800">Objective</h2>
-            <p className="text-sm text-gray-500">
-              Clinical observations and measurements
-            </p>
-          </div>
-        </div>
-        <p className="text-gray-700 mt-2 leading-relaxed">
-          {soapNote.Objective}
-        </p>
-      </section>
-
-      <section className="mb-6 rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-8 h-8 flex items-center justify-center bg-purple-100 rounded-full">
-            <span className="text-purple-600 text-lg">💡</span>
-          </div>
-          <div>
-            <h2 className="text-xl font-semibold text-gray-800">Assessment</h2>
-            <p className="text-sm text-gray-500">
-              Clinical diagnosis and interpretation
-            </p>
-          </div>
-        </div>
-        <p className="text-gray-700 mt-2 leading-relaxed">
-          {soapNote.Assessment}
-        </p>
-      </section>
-
-      <section className="mb-8 rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-8 h-8 flex items-center justify-center bg-orange-100 rounded-full">
-            <span className="text-orange-600 text-lg">📋</span>
-          </div>
-          <div>
-            <h2 className="text-xl font-semibold text-gray-800">Plan</h2>
-            <p className="text-sm text-gray-500">
-              Treatment recommendations and next steps
-            </p>
-          </div>
-        </div>
-        <p className="text-gray-700 mt-2 leading-relaxed">
-          {soapNote.Plan}
-        </p>
-      </section>
+      <SoapSection
+        icon="💬"
+        color="indigo"
+        title="Subjective"
+        subtitle="Patient-reported symptoms and history"
+        content={displayedText.Subjective}
+      />
+      <SoapSection
+        icon="✅"
+        color="green"
+        title="Objective"
+        subtitle="Clinical observations and measurements"
+        content={displayedText.Objective}
+      />
+      <SoapSection
+        icon="💡"
+        color="purple"
+        title="Assessment"
+        subtitle="Clinical diagnosis and interpretation"
+        content={displayedText.Assessment}
+      />
+      <SoapSection
+        icon="📋"
+        color="orange"
+        title="Plan"
+        subtitle="Treatment recommendations and next steps"
+        content={displayedText.Plan}
+      />
 
       <div className="flex justify-end">
         <button className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-900 text-white text-sm font-medium rounded-md hover:opacity-90 transition">
