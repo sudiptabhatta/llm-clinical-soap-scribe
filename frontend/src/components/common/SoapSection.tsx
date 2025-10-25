@@ -1,7 +1,8 @@
 import React from "react";
+import { SoapSectionProps } from "../../types/SoapSectionProps";
 
-export default function SoapSection({ icon, color, title, subtitle, content }) {
-    const colorMap = {
+export default function SoapSection({ icon, color, title, subtitle, content }: SoapSectionProps) {
+    const colorMap: Record<string, string> = {
         indigo: "bg-indigo-100 text-indigo-600",
         green: "bg-green-100 text-green-600",
         purple: "bg-purple-100 text-purple-600",

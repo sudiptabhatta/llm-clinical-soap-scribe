@@ -2,20 +2,20 @@ import React from "react";
 
 export default function Sidebar() {
   const chats = [
-    { id: 1, name: "Chat 1" },
-    { id: 2, name: "Chat 2" },
-    { id: 3, name: "Chat 3" },
+    { id: 1, name: "Note 1" },
+    { id: 2, name: "Note 2" },
+    { id: 3, name: "Note 3" },
   ];
 
   return (
-    <aside className="w-64 h-screen bg-[#111827] text-white flex flex-col justify-between">
+    <aside className="w-64 h-screen bg-gray-700 text-white flex flex-col justify-between">
       {/* Top: New Chat */}
       <div className="border-b border-gray-700 p-4">
-        <button className="w-full flex items-center justify-center gap-2 bg-indigo-900 hover:opacity-90 text-white font-medium px-3 py-2 rounded-md transition">
+        <button className="w-full flex items-center justify-center gap-2 bg-sky-600 hover:opacity-90 text-white font-medium px-3 py-2 rounded-md transition">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
-          New Chat
+          New Note
         </button>
       </div>
 

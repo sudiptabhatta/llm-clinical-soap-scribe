@@ -1,12 +1,13 @@
 import React from "react";
+import { TranscriptInputProps } from "../../types/TranscriptInputProps";
 
-export default function TranscriptInput({ transcript, model, isLoading, setTranscript, setModel, handleSubmit }) {
+export default function TranscriptInput({ transcript, model, isLoading, setTranscript, setModel, handleSubmit }: TranscriptInputProps) {
   
-  const handleModelChange = (event) => {
+  const handleModelChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setModel(event.target.value);
   };
 
-  const handleTranscriptChange = (e) => {
+  const handleTranscriptChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setTranscript(e.target.value);
   };
 
@@ -82,7 +83,7 @@ export default function TranscriptInput({ transcript, model, isLoading, setTrans
               className={`inline-flex items-center justify-center px-8 py-2 text-white rounded-md transition ${
                 transcript.trim().length === 0 || isLoading
                   ? "bg-[oklch(25.7%_0.09_281.288)] opacity-50 cursor-not-allowed"
-                  : "bg-indigo-900 hover:opacity-90"
+                  : "bg-sky-600 hover:opacity-90"
               }`}
             >
               {isLoading ? (

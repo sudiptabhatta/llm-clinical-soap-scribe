@@ -4,30 +4,28 @@ import Navbar from "../components/layout/Navbar";
 import { generateSoapNote } from "../services/generateSoapService";
 import TranscriptInput from "../components/common/TranscriptInput";
 import SoapDisplay from "../components/common/SoapDisplay";
+import { SoapNote } from "../types/SoapNote";
 
 export default function SoapNoteGeneration() {
   const [transcript, setTranscript] = useState("");
   const [model, setModel] = useState("gpt-4o");
   const [isLoading, setIsLoading] = useState(false);
-  const [soapNote, setSoapNote] = useState(null);
+  const [soapNote, setSoapNote] = useState<SoapNote | null>(null);
 
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (transcript.trim().length === 0) return;
 
     setIsLoading(true);
 
     try {
-      const response = await generateSoapNote({
-        transcript,
-        model_id: model,
-      });
+      const response = await generateSoapNote({transcript, model_id: model});
 
       setSoapNote(response); // store SOAP note to display
       
     } catch (error) {
-      console.error("Error generating SOAP note:", error.message);
+      console.error("Error generating SOAP note:", (error as Error).message);
     } finally {
       setIsLoading(false);
     }

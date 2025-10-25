@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import SoapSection from "./SoapSection";
+import { SoapDisplayProps } from "../../types/SoapDisplayProps";
 
-export default function SoapDisplay({ soapNote, handleNewNote }) {
+export default function SoapDisplay({ soapNote, handleNewNote }: SoapDisplayProps) {
   // this state holds what is currently visible in each section which starts empty for all four.
   const [displayedText, setDisplayedText] = useState({
     Subjective: "",
@@ -15,7 +16,7 @@ export default function SoapDisplay({ soapNote, handleNewNote }) {
 
   // it runs once when the soapnote arrives.
   useEffect(() => {
-    const sections = ["Subjective", "Objective", "Assessment", "Plan"];
+    const sections = ["Subjective", "Objective", "Assessment", "Plan"] as const;
     let sectionIndex = 0;
 
     // one section at a time
@@ -110,7 +111,7 @@ export default function SoapDisplay({ soapNote, handleNewNote }) {
       />
 
       <div className="flex justify-end">
-        <button className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-900 text-white text-sm font-medium rounded-md hover:opacity-90 transition">
+        <button className="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 text-white text-sm font-medium rounded-md hover:opacity-90 transition">
           <svg
             className="w-4 h-4"
             fill="none"

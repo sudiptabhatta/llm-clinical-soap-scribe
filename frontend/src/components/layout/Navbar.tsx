@@ -6,7 +6,7 @@ export default function Navbar() {
     <nav className="border-b border-border bg-card">
       <div className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-900">
+          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-sky-600">
             <svg
               className="w-5 h-5 text-white"
               fill="none"
@@ -31,7 +31,7 @@ export default function Navbar() {
             <Link to="/login" className="text-md font-medium">Login</Link>
           </button>
           <button>
-            <Link to="/signup" className="text-md font-medium text-white px-4 py-2 rounded-md bg-indigo-900">Sign Up</Link>
+            <Link to="/signup" className="text-md font-medium text-white px-4 py-2 rounded-md bg-sky-600">Sign Up</Link>
           </button>
         </div>
       </div>
