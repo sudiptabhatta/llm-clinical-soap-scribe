@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import SoapSection from "./SoapSection";
-import { SoapDisplayProps } from "../../types/SoapDisplayProps";
+import { SoapDisplayProps } from "../../types/ClinicalNoteTypes";
 
 export default function SoapDisplay({ soapNote, handleNewNote }: SoapDisplayProps) {
   // this state holds what is currently visible in each section which starts empty for all four.

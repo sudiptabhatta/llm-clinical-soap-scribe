@@ -1,10 +1,10 @@
 from langchain_openai import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
-from backend.soap_generation.constants import LLMResponseSchema
+from backend.genAI_service.soap_generation.constants import LLMResponseSchema
 from langchain.output_parsers import StructuredOutputParser
 from sentence_transformers import SentenceTransformer
 from pinecone import Pinecone
-from backend.search.information_retrieval import BaseRAG
+from backend.genAI_service.search.information_retrieval import BaseRAG
 
 class SOAPGeneration:
     def __init__(self, openai_key: str, openrouter_key: str, pinecone_api_key: str):

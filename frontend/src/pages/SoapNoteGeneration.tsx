@@ -4,7 +4,7 @@ import Navbar from "../components/layout/Navbar";
 import { generateSoapNote } from "../services/generateSoapService";
 import TranscriptInput from "../components/common/TranscriptInput";
 import SoapDisplay from "../components/common/SoapDisplay";
-import { SoapNote } from "../types/SoapNote";
+import { SoapNote } from "../types/ClinicalNoteTypes";
 
 export default function SoapNoteGeneration() {
   const [transcript, setTranscript] = useState("");

@@ -1,10 +1,9 @@
-import axios from 'axios';
-import { SoapNote } from '../types/SoapNote';
-import { SoapInput } from '../types/SoapInput';
+import axios from '../config/fastapiAxiosInstance';
+import { SoapNote, SoapInput } from '../types/ClinicalNoteTypes';
 
 export const generateSoapNote = async ({transcript, model_id}: SoapInput): Promise<SoapNote> => {
     try {
-        const response = await axios.post('http://127.0.0.1:8000/generate-soap/', {
+        const response = await axios.post('/generate-soap/', {
             transcript,
             model_id
         });

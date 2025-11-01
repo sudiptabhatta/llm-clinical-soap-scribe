@@ -1,7 +1,7 @@
 from fastapi import FastAPI
-from backend.schemas.soap_schema import TranscriptRequest, SoapResponse
-from backend.soap_generation.generate import SOAPGeneration
-from backend.soap_generation.helpers import EnvAPIKeyRepository
+from backend.genAI_service.schemas.soap_schema import TranscriptRequest, SoapResponse
+from backend.genAI_service.soap_generation.generate import SOAPGeneration
+from backend.genAI_service.soap_generation.helpers import EnvAPIKeyRepository
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()

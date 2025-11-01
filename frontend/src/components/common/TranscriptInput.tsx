@@ -1,5 +1,5 @@
 import React from "react";
-import { TranscriptInputProps } from "../../types/TranscriptInputProps";
+import { TranscriptInputProps } from "../../types/ClinicalNoteTypes";
 
 export default function TranscriptInput({ transcript, model, isLoading, setTranscript, setModel, handleSubmit }: TranscriptInputProps) {
   

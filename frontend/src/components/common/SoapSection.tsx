@@ -1,5 +1,5 @@
 import React from "react";
-import { SoapSectionProps } from "../../types/SoapSectionProps";
+import { SoapSectionProps } from "../../types/ClinicalNoteTypes";
 
 export default function SoapSection({ icon, color, title, subtitle, content }: SoapSectionProps) {
     const colorMap: Record<string, string> = {
