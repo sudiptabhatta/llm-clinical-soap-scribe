@@ -1,4 +1,4 @@
-import axios from '../config/nodeAxiosInstance';
+import axios from '../config/axiosInstance';
 import { LoginCredentials, LoginResponse } from '../types/LoginTypes';
 
 export const loginService = async (credential: LoginCredentials): Promise<LoginResponse> => {

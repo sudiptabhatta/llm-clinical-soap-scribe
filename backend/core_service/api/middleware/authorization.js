@@ -1,8 +1,9 @@
-// import User from "../models/user.js";
+import User from "../models/user.js";
 import { verifyToken } from "../utils/auth.js";
 
 // express.js middleware for verifying user token
 const verifyUser = async (req, res, next) => {
+    console.log('hii')
     const { authorization } = req.headers;
 
     try {
@@ -17,12 +18,11 @@ const verifyUser = async (req, res, next) => {
         }
 
         const verified = verifyToken(token);
-        console.log(verified);
         if (!verified) {
             return res.status(401).json({ error: 'Unauthorized: token is invalid or expired' });
         }
 
-        const exists = await User.exists({_id: verified.id});
+        const exists = await User.exists({_id: verified._id});
         if (!exists) {
             return res.status(404).json({ error: 'User not found' });
         }

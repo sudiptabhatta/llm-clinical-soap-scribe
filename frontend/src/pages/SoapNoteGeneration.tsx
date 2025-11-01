@@ -20,7 +20,7 @@ export default function SoapNoteGeneration() {
     setIsLoading(true);
 
     try {
-      const response = await generateSoapNote({transcript, model_id: model});
+      const response = await generateSoapNote({transcript, model_id: model}, localStorage.getItem("token") || "");
 
       setSoapNote(response); // store SOAP note to display
       

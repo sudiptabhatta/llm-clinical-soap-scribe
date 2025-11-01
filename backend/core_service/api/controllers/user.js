@@ -1,8 +1,5 @@
 import User from "../models/user.js";
 import { decodeToken, generateToken } from "../utils/auth.js";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 const googleloginUser = async (req, res) => {
     try {
