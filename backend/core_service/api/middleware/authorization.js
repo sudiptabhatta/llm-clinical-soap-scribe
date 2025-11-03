@@ -3,7 +3,6 @@ import { verifyToken } from "../utils/auth.js";
 
 // express.js middleware for verifying user token
 const verifyUser = async (req, res, next) => {
-    console.log('hii')
     const { authorization } = req.headers;
 
     try {

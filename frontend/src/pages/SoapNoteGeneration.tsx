@@ -1,16 +1,37 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
-import { generateSoapNote } from "../services/generateSoapService";
+import { soapGenerationService } from "../services/soapGenerationService";
 import TranscriptInput from "../components/common/TranscriptInput";
 import SoapDisplay from "../components/common/SoapDisplay";
-import { SoapNote } from "../types/ClinicalNoteTypes";
+import { SoapNote, SoapNoteSummary } from "../types/ClinicalNoteTypes";
+import { noteListService } from "../services/noteListServices";
 
 export default function SoapNoteGeneration() {
   const [transcript, setTranscript] = useState("");
   const [model, setModel] = useState("gpt-4o");
   const [isLoading, setIsLoading] = useState(false);
   const [soapNote, setSoapNote] = useState<SoapNote | null>(null);
+  const [notes, setNotes] = useState<SoapNoteSummary[]>([]);
+  const [isListLoading, setIsListLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchNotes = async () => {
+      try {
+        setIsListLoading(true);
+        const token = localStorage.getItem("token") || "";
+        const data = await noteListService(token);
+        setNotes(data);
+      } catch(error) {
+        console.error("Failed to fetch notes:", error);
+      } finally {
+        setIsListLoading(false);
+      }
+    }
+
+    fetchNotes();
+  }, []);
+
 
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -20,9 +41,11 @@ export default function SoapNoteGeneration() {
     setIsLoading(true);
 
     try {
-      const response = await generateSoapNote({transcript, model_id: model}, localStorage.getItem("token") || "");
+      const token = localStorage.getItem("token") || "";
+      const response = await soapGenerationService({transcript, model_id: model}, token);
 
-      setSoapNote(response); // store SOAP note to display
+      setSoapNote(response); // store full SOAP note to display
+      setNotes((prevNotes) => [...prevNotes, {_id: response._id, Subjective: response.Subjective}]);
       
     } catch (error) {
       console.error("Error generating SOAP note:", (error as Error).message);
@@ -40,7 +63,7 @@ export default function SoapNoteGeneration() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
-      <Sidebar />
+      <Sidebar notes={notes} isLoading={isListLoading}/>
 
       <div className="flex flex-col flex-1">
         <Navbar />

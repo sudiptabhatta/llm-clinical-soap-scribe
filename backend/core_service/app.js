@@ -25,7 +25,7 @@ app.use(express.json());
 
 // Routes
 app.use("/api/auth", users);
-app.use("/api/note", soapnotes);
+app.use("/api/soap", soapnotes);
 
 app.listen(PORT, async () => {
   // simulate connectioning to a database before starting the server

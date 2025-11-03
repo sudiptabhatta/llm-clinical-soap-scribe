@@ -1,4 +1,5 @@
 export interface SoapNote {
+  _id: string;
   Subjective: string;
   Objective: string;
   Assessment: string;
@@ -32,3 +33,12 @@ export interface SoapDisplayProps {
     handleNewNote: () => void;
 }
 
+export interface SoapNoteSummary {
+  _id: string;
+  Subjective: string;
+}
+
+export interface SidebarProps {
+  notes: SoapNoteSummary[]
+  isLoading: boolean
+}
