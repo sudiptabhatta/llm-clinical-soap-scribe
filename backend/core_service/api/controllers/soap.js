@@ -45,4 +45,21 @@ const getUserNotes = async (req, res) => {
     }
 }
 
-export { generateSoapNote, getUserNotes };
+// Fetch a note by id which is owned by loggedin user
+const getNoteById = async (req, res) => {
+    try {
+        const { _id } = req.params;
+        
+        const note = await SoapNote.findById(_id);
+
+        if (!note) {
+            return res.status(404).json({ error: "Note not found or unauthorized" });
+        }
+
+        res.status(200).json(note);
+    } catch(error) {
+        res.status(500).json({ error: error.toString() });
+    }
+}
+
+export { generateSoapNote, getUserNotes, getNoteById };
