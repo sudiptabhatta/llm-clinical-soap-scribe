@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import SoapSection from "./SoapSection";
 import { SoapDisplayProps } from "../../types/ClinicalNoteTypes";
 
-export default function SoapDisplay({ soapNote, handleNewNote }: SoapDisplayProps) {
+export default function SoapDisplay({ soapNote, handleNewNote, enableTyping }: SoapDisplayProps) {
   // this state holds what is currently visible in each section which starts empty for all four.
   const [displayedText, setDisplayedText] = useState({
     Subjective: "",
@@ -16,6 +16,18 @@ export default function SoapDisplay({ soapNote, handleNewNote }: SoapDisplayProp
 
   // it runs once when the soapnote arrives.
   useEffect(() => {
+    // disable typing
+    if (!enableTyping) {
+      setDisplayedText({
+        Subjective: soapNote.Subjective,
+        Objective: soapNote.Objective,
+        Assessment: soapNote.Assessment,
+        Plan: soapNote.Plan,
+      });
+      return; // skip typing animation
+    }
+
+    // enable typing
     const sections = ["Subjective", "Objective", "Assessment", "Plan"] as const;
     let sectionIndex = 0;
 
@@ -46,7 +58,7 @@ export default function SoapDisplay({ soapNote, handleNewNote }: SoapDisplayProp
     };
 
     typeSection();
-  }, [soapNote]);
+  }, [soapNote, enableTyping]);
 
   return (
     <div className="max-w-4xl mx-auto py-8">

@@ -1,7 +1,7 @@
 import React from "react";
 import { SidebarProps } from "../../types/ClinicalNoteTypes";
 
-export default function Sidebar({notes, isLoading}: SidebarProps) {
+export default function Sidebar({notes, isLoading, onNoteSelect}: SidebarProps) {
 
   return (
     <aside className="w-64 h-screen bg-gray-700 text-white flex flex-col justify-between">
@@ -23,6 +23,7 @@ export default function Sidebar({notes, isLoading}: SidebarProps) {
           notes.map((note) => (
             <button
               key={note._id}
+              onClick={() => {onNoteSelect(note._id)}}
               className="w-full flex items-center gap-2 px-3 py-2 text-left rounded-lg text-sm hover:bg-gray-600 transition-colors"
             >
               <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -5,7 +5,8 @@ import { soapGenerationService } from "../services/soapGenerationService";
 import TranscriptInput from "../components/common/TranscriptInput";
 import SoapDisplay from "../components/common/SoapDisplay";
 import { SoapNote, SoapNoteSummary } from "../types/ClinicalNoteTypes";
-import { noteListService } from "../services/noteListServices";
+import { noteListService } from "../services/noteListService";
+import { noteDetailService } from "../services/noteDetailService";
 
 export default function SoapNoteGeneration() {
   const [transcript, setTranscript] = useState("");
@@ -14,6 +15,7 @@ export default function SoapNoteGeneration() {
   const [soapNote, setSoapNote] = useState<SoapNote | null>(null);
   const [notes, setNotes] = useState<SoapNoteSummary[]>([]);
   const [isListLoading, setIsListLoading] = useState(true);
+  const [enableTyping, setEnableTyping] = useState(true);
 
   useEffect(() => {
     const fetchNotes = async () => {
@@ -23,7 +25,7 @@ export default function SoapNoteGeneration() {
         const data = await noteListService(token);
         setNotes(data);
       } catch(error) {
-        console.error("Failed to fetch notes:", error);
+        console.error("Failed to fetch notes:", (error as Error).message);
       } finally {
         setIsListLoading(false);
       }
@@ -31,8 +33,6 @@ export default function SoapNoteGeneration() {
 
     fetchNotes();
   }, []);
-
-
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -46,7 +46,7 @@ export default function SoapNoteGeneration() {
 
       setSoapNote(response); // store full SOAP note to display
       setNotes((prevNotes) => [...prevNotes, {_id: response._id, Subjective: response.Subjective}]);
-      
+      setEnableTyping(true);
     } catch (error) {
       console.error("Error generating SOAP note:", (error as Error).message);
     } finally {
@@ -61,9 +61,20 @@ export default function SoapNoteGeneration() {
     setSoapNote(null);
   };
 
+  const handleSelectNote = async (nodeId: string) => {
+    try {
+      const token = localStorage.getItem("token") || "";
+      const note = await noteDetailService(nodeId, token);
+      setSoapNote(note);
+      setEnableTyping(false);
+    } catch(error) {  
+      console.error("Failed to fetch note:", (error as Error).message);
+    }
+  }
+
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
-      <Sidebar notes={notes} isLoading={isListLoading}/>
+      <Sidebar notes={notes} isLoading={isListLoading} onNoteSelect={handleSelectNote}/>
 
       <div className="flex flex-col flex-1">
         <Navbar />
@@ -79,7 +90,7 @@ export default function SoapNoteGeneration() {
               handleSubmit={handleSubmit}
             />
           ) : (
-            <SoapDisplay soapNote={soapNote} handleNewNote={handleNewNote} />
+            <SoapDisplay soapNote={soapNote} handleNewNote={handleNewNote} enableTyping={enableTyping}  />
           )}
         </main>
       </div>

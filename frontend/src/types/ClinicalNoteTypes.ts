@@ -31,6 +31,7 @@ export interface SoapSectionProps {
 export interface SoapDisplayProps {
     soapNote: SoapNote;
     handleNewNote: () => void;
+    enableTyping?: boolean;
 }
 
 export interface SoapNoteSummary {
@@ -39,6 +40,7 @@ export interface SoapNoteSummary {
 }
 
 export interface SidebarProps {
-  notes: SoapNoteSummary[]
-  isLoading: boolean
+  notes: SoapNoteSummary[];
+  isLoading: boolean;
+  onNoteSelect: (_id: string) => void;
 }
