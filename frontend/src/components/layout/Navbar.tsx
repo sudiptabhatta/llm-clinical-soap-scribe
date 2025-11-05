@@ -22,17 +22,27 @@ export default function Navbar() {
             </svg>
           </div>
           <span className="text-lg font-semibold text-foreground">
-            SOAP Notes Generator
+            Medical SOAP Notes
           </span>
         </div>
 
-        <div className="flex items-center gap-8">
-          <button>
-            <Link to="/login" className="text-md font-medium">Login</Link>
-          </button>
-          <button>
-            <Link to="/signup" className="text-md font-medium text-white px-4 py-2 rounded-md bg-sky-600">Sign Up</Link>
-          </button>
+        <div>
+          <Link to="" className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 border border-gray-200 rounded-md bg-gray-50 hover:bg-sky-50 hover:border-sky-300 hover:text-sky-700 transition-all duration-200">
+            <svg
+              className="w-5 h-5 text-sky-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M3 12l2-2m0 0l7-7 7 7m-9 2v8m4-8l7-7 2 2m-2 10v8M5 12l-2 2m16-2l2 2"
+              />
+            </svg>
+            Dashboard
+          </Link>
         </div>
       </div>
     </nav>

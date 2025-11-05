@@ -1,10 +1,32 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { SidebarProps } from "../../types/ClinicalNoteTypes";
+import { useNavigate } from "react-router-dom";
 
 export default function Sidebar({notes, isLoading, onNoteSelect}: SidebarProps) {
 
+  const navigate = useNavigate();
+  const storedUser = localStorage.getItem("user");
+  const user = storedUser ? JSON.parse(storedUser) : null;
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate('/login');
+  }
+
   return (
-    <aside className="w-64 h-screen bg-gray-700 text-white flex flex-col justify-between">
+    <aside className="w-64 h-screen bg-gray-700 text-white flex flex-col justify-between divide-y divide-gray-600">
+       <div className="border-b border-gray-700 p-4 divide-y">
+        <div className="flex items-center gap-3">
+          <div className="flex flex-col">
+            <span className="text-sm font-semibold text-white">
+              {user?.name || "" }
+            </span>
+            <span className="text-xs text-gray-300">{user?.email || ""}</span>
+          </div>
+        </div>
+      </div>
+
       <div className="border-b border-gray-700 p-4">
         <button className="w-full flex items-center justify-center gap-2 bg-sky-600 hover:opacity-90 text-white font-medium px-3 py-2 rounded-md transition">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,7 +65,7 @@ export default function Sidebar({notes, isLoading, onNoteSelect}: SidebarProps) 
       </div>
 
       <div className="border-t border-gray-700 p-4">
-        <button className="w-full flex items-center gap-2 text-sm text-white hover:bg-gray-700 px-3 py-2 rounded-md transition">
+        <button onClick={handleLogout} className="w-full flex items-center gap-2 text-sm text-white hover:bg-gray-700 px-3 py-2 rounded-md transition">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"

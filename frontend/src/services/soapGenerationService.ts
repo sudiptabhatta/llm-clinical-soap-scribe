@@ -3,7 +3,7 @@ import { SoapNote, SoapInput } from '../types/ClinicalNoteTypes';
 
 export const soapGenerationService = async ({transcript, model_id}: SoapInput, header_token: string): Promise<SoapNote> => {
     try {
-        const response = await axios.post('/api/soap/generate-note', {
+        const response = await axios.post('/api/soap', {
             transcript,
             model_id
         },

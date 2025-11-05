@@ -2,7 +2,7 @@ import React from "react";
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
 import { useNavigate } from 'react-router-dom';
 import { loginService } from "../services/loginService";
-import { LoginCredentials } from "../types/LoginTypes";
+import { LoginCredentials } from "../types/UserTypes";
 
 export default function GoogleAuthLogin() {
     const navigate = useNavigate();
@@ -25,7 +25,7 @@ export default function GoogleAuthLogin() {
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
 
-            navigate('/soapnote-generate');
+            navigate('/soap');
 
         } catch (error) {
             console.error('Authentication error:', error);

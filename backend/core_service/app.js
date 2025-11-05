@@ -24,7 +24,7 @@ app.use(
 app.use(express.json());
 
 // Routes
-app.use("/api/auth", users);
+app.use("/api/user/auth", users);
 app.use("/api/soap", soapnotes);
 
 app.listen(PORT, async () => {

@@ -18,7 +18,7 @@ export default function SoapNoteGeneration() {
   const [enableTyping, setEnableTyping] = useState(true);
 
   useEffect(() => {
-    const fetchNotes = async () => {
+      const fetchNotes = async () => {
       try {
         setIsListLoading(true);
         const token = localStorage.getItem("token") || "";
@@ -29,7 +29,7 @@ export default function SoapNoteGeneration() {
       } finally {
         setIsListLoading(false);
       }
-    }
+  }
 
     fetchNotes();
   }, []);
@@ -74,7 +74,7 @@ export default function SoapNoteGeneration() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
-      <Sidebar notes={notes} isLoading={isListLoading} onNoteSelect={handleSelectNote}/>
+      <Sidebar notes={notes} isLoading={isListLoading} onNoteSelect={handleSelectNote} />
 
       <div className="flex flex-col flex-1">
         <Navbar />
