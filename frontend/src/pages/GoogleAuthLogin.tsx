@@ -25,7 +25,7 @@ export default function GoogleAuthLogin() {
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
 
-            navigate('/soap');
+            navigate('/transcript');
 
         } catch (error) {
             console.error('Authentication error:', error);

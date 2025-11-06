@@ -14,7 +14,8 @@ export default function App() {
       <Suspense fallback={<div className="text-center mt-8">Loading...</div>}>
         <Routes>
           <Route path="/login" element={<Anonymous><GoogleAuthLogin /></Anonymous>} />
-          <Route path="/soap" element={<ProtectedRoute><SoapNoteGeneration /></ProtectedRoute>} />
+          <Route path="/transcript" element={<ProtectedRoute><SoapNoteGeneration /></ProtectedRoute>} />
+          <Route path="/soap/:_id" element={<ProtectedRoute><SoapNoteGeneration /></ProtectedRoute>} />
         </Routes>
       </Suspense>
     </BrowserRouter>

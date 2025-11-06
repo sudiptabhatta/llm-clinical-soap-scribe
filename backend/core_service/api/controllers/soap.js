@@ -49,11 +49,11 @@ const getUserNotes = async (req, res) => {
 const getNoteById = async (req, res) => {
     try {
         const { _id } = req.params;
-        
+
         const note = await SoapNote.findById(_id);
 
         if (!note) {
-            return res.status(404).json({ error: "Note not found or unauthorized" });
+            return res.status(404).json({ error: "SOAP not found or unauthorized" });
         }
 
         res.status(200).json(note);
@@ -62,4 +62,47 @@ const getNoteById = async (req, res) => {
     }
 }
 
-export { generateSoapNote, getUserNotes, getNoteById };
+const updateSoapbyId = async (req, res) => {
+  try {
+    const user = req.verified;
+    const { _id } = req.params; // note _id
+    const { section, content, approved } = req.body; 
+
+    const allowedFields = ["Subjective", "Objective", "Assessment", "Plan", "approved"];
+
+    // If the request is for approval
+    if (approved !== undefined) {
+      const updatedNote = await SoapNote.findOneAndUpdate(
+        { _id, user_id: user._id },
+        { $set: { approved } },
+        { new: true }
+      );
+      
+      if (!updatedNote) {
+        return res.status(404).json({ error: "Note not found or unauthorized" });
+      }
+      return res.status(200).json(updatedNote);
+    }
+
+    // Normal section update flow
+    if (!allowedFields.includes(section)) {
+      return res.status(400).json({ error: "Invalid section" });
+    }
+
+    const updatedNote = await SoapNote.findOneAndUpdate(
+      { _id, user_id: user._id },
+      { $set: { [section]: content } },
+      { new: true }
+    );
+
+    if (!updatedNote) {
+      return res.status(404).json({ error: "Note not found or unauthorized" });
+    }
+
+    res.status(200).json(updatedNote);
+  } catch (error) {
+    res.status(500).json({ error: error.toString() });
+  }
+};
+
+export { generateSoapNote, getUserNotes, getNoteById, updateSoapbyId };

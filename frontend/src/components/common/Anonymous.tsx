@@ -6,7 +6,7 @@ export default function Anonymous({ children }: { children: JSX.Element }) {
     const token = localStorage.getItem('token');
 
     if (token) {
-        return <Navigate to={'/soap'} replace />;
+        return <Navigate to={'/transcript'} replace />;
     } else {
         return children;
     }

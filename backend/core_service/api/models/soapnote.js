@@ -15,20 +15,24 @@ const soapNoteSchema = new mongoose.Schema({
       required: true,
     },
     Subjective: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     Objective: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     Assessment: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     Plan: {
-        type: String,
-        required: true
+      type: String,
+      required: true
+    },
+    approved: {
+      type: Boolean,
+      default: false
     },
   },
   { timestamps: true } // adds createdAt and updatedAt fields

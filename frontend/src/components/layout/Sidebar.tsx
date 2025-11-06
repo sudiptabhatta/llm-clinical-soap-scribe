@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { SidebarProps } from "../../types/ClinicalNoteTypes";
 import { useNavigate } from "react-router-dom";
 
-export default function Sidebar({notes, isLoading, onNoteSelect}: SidebarProps) {
+export default function Sidebar({notes, isLoading, handleNewNote, onNoteSelect}: SidebarProps) {
 
   const navigate = useNavigate();
   const storedUser = localStorage.getItem("user");
@@ -28,7 +28,7 @@ export default function Sidebar({notes, isLoading, onNoteSelect}: SidebarProps) 
       </div>
 
       <div className="border-b border-gray-700 p-4">
-        <button className="w-full flex items-center justify-center gap-2 bg-sky-600 hover:opacity-90 text-white font-medium px-3 py-2 rounded-md transition">
+        <button onClick={handleNewNote} className="w-full flex items-center justify-center gap-2 bg-sky-600 hover:opacity-90 text-white font-medium px-3 py-2 rounded-md transition">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
