@@ -28,7 +28,12 @@ class SOAPGeneration:
                 ), # The system role is used to define the model behavior, here indicating that the model should behave like a medical scribe.
                 (
                     "human",
-                    """Doctor-Patient Conversation:
+                    """Here are SOAP notes generated from previous doctor-patient conversations that are similar to the one below.
+Use these examples only as clinical documentation style and structure guidance. Do not copy facts from them unless they are explicitly present in the current conversation.
+
+{context}
+
+Doctor-Patient Conversation:
 
                 {conversation}
                 """
