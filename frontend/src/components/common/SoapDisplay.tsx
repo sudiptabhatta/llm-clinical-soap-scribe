@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import SoapSection from "./SoapSection";
 import { SoapDisplayProps, UpdateSoapApprovalParams, UpdateSoapSectionParams } from "../../types/ClinicalNoteTypes";
 import { updateSoapService } from "../../services/updateSoapService";
 
 export default function SoapDisplay({ soapNote, setSoapNote, enableTyping }: SoapDisplayProps) {
-  // this state holds what is currently visible in each section which starts empty for all four.
   const [displayedText, setDisplayedText] = useState({
     Subjective: "",
     Objective: "",
@@ -12,12 +11,22 @@ export default function SoapDisplay({ soapNote, setSoapNote, enableTyping }: Soa
     Plan: "",
   });
 
-  // this state tracks progress.
   const [currentSection, setCurrentSection] = useState("Subjective");
+  const previousNoteId = useRef<string | null>(null);
 
-  // it runs once when the soapnote arrives.
   useEffect(() => {
-    // disable typing
+    // Only trigger if soapNote ID actually changed (new note generated)
+    if (previousNoteId.current === soapNote._id) return;
+    previousNoteId.current = soapNote._id;
+
+    // Reset displayed text to empty
+    setDisplayedText({
+      Subjective: "",
+      Objective: "",
+      Assessment: "",
+      Plan: "",
+    });
+
     if (!enableTyping) {
       setDisplayedText({
         Subjective: soapNote.Subjective,
@@ -25,22 +34,19 @@ export default function SoapDisplay({ soapNote, setSoapNote, enableTyping }: Soa
         Assessment: soapNote.Assessment,
         Plan: soapNote.Plan,
       });
-      return; // skip typing animation
+      return;
     }
 
-    // enable typing
+    // Start typing animation
     const sections = ["Subjective", "Objective", "Assessment", "Plan"] as const;
     let sectionIndex = 0;
 
-    // one section at a time
     const typeSection = () => {
-      const section = sections[sectionIndex]; // pick the current section by index
-      const words = soapNote[section]?.split(" ") || []; // split section's full text into words
+      const section = sections[sectionIndex];
+      const words = soapNote[section]?.split(" ") || [];
       let wordIndex = 0;
 
-      // typing interval
       const interval = setInterval(() => {
-        // every 40s, it updates displayedText
         setDisplayedText((prev) => ({
           ...prev,
           [section]: words.slice(0, wordIndex + 1).join(" "),
@@ -48,18 +54,18 @@ export default function SoapDisplay({ soapNote, setSoapNote, enableTyping }: Soa
         wordIndex++;
 
         if (wordIndex >= words.length) {
-          clearInterval(interval); // stops typing that section.
+          clearInterval(interval);
           sectionIndex++;
           if (sectionIndex < sections.length) {
             setCurrentSection(sections[sectionIndex]);
-            setTimeout(typeSection, 500); // small delay before next section starts
+            setTimeout(typeSection, 500);
           }
         }
-      }, 40); // typing speed (ms per word)
+      }, 40);
     };
 
     typeSection();
-  }, [soapNote, enableTyping]);
+  }, [soapNote._id, enableTyping]);
 
 
   const handleSave = async (section: string, newContent: string) => {
