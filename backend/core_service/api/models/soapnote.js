@@ -34,6 +34,9 @@ const soapNoteSchema = new mongoose.Schema({
       type: Boolean,
       default: false
     },
+    generation_ms: {
+      type: Number,
+    },
   },
   { timestamps: true } // adds createdAt and updatedAt fields
 

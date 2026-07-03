@@ -12,13 +12,17 @@ const generateSoapNote = async (req, res) => {
         const { transcript, model_id } = req.body;
         const user = req.verified;
 
+        // Measure how long the LLM generation takes (round-trip to FastAPI).
+        const startTime = Date.now();
         const response = await axios.post(`${FASTAPI_URL}/generate-soap`, {transcript, model_id});
+        const generation_ms = Date.now() - startTime;
         const generatedNote = response.data;
 
         const newNote = SoapNote({
             user_id: user._id,
             transcript,
             model_id,
+            generation_ms,
             ...generatedNote
         });
 

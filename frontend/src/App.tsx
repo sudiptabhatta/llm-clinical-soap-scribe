@@ -6,6 +6,7 @@ import Anonymous from './components/common/Anonymous';
 
 const GoogleAuthLogin = lazy(() => import('./pages/GoogleAuthLogin'));
 const SoapNoteGeneration = lazy(() => import("./pages/SoapNoteGeneration"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/login" element={<Anonymous><GoogleAuthLogin /></Anonymous>} />
           <Route path="/transcript" element={<ProtectedRoute><SoapNoteGeneration /></ProtectedRoute>} />
           <Route path="/soap/:_id" element={<ProtectedRoute><SoapNoteGeneration /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         </Routes>
       </Suspense>
     </BrowserRouter>

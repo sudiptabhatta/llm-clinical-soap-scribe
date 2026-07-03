@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import mongodb from "./api/db/connection.js";
 import users from "./api/routes/user.js";
 import soapnotes from "./api/routes/soap.js";
+import analytics from "./api/routes/analytics.js";
 
 dotenv.config(); // loads env variables from .env file into process.env so I can access in my code.
 
@@ -26,6 +27,7 @@ app.use(express.json());
 // Routes
 app.use("/api/user/auth", users);
 app.use("/api/soap", soapnotes);
+app.use("/api/analytics", analytics);
 
 app.listen(PORT, async () => {
   // simulate connectioning to a database before starting the server
