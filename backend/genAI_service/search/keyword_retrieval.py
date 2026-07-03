@@ -1,7 +1,7 @@
 from langchain_openai import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
 from langchain.output_parsers import StructuredOutputParser
-from backend.search.constants import KeywordLLMResponseSchema
+from backend.genAI_service.search.constants import KeywordLLMResponseSchema
 
 class KeywordRetrieval:
     def __init__(self, openai_key: str):
