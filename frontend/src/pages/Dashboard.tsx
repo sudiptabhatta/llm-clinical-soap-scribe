@@ -371,7 +371,7 @@ const SECTION_OPTIONS: Array<{
   { key: "Plan", colorKey: "orange" },
 ];
 
-// Single card for feature #11: pick a SOAP section to view its common words.
+// Pick a SOAP section to view its common words in a single card.
 function SectionWordsCard({ data }: { data: AnalyticsData }) {
   const [active, setActive] = useState<keyof AnalyticsData["sectionWordFrequency"]>(
     "Subjective"

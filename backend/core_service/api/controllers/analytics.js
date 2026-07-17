@@ -194,7 +194,7 @@ const conditionTreatmentFrequency = async (req, res) => {
   }
 };
 
-// Feature 11 — Common words per SOAP section.
+// Common words per SOAP section.
 const sectionWordFrequency = async (req, res) => {
   try {
     const userId = req.verified._id;
