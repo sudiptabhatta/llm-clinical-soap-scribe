@@ -50,10 +50,18 @@ export default function GoogleAuthLogin() {
 
             <h2 className="text-2xl font-semibold text-center">Welcome to Clinical Note Assistant</h2>
             <p className="text-gray-600 text-sm">Sign in with your Google account to continue</p>
-            <GoogleLogin
-                onSuccess={handleGoogleSuccess}
-                onError={handleGoogleError}
-            />
+            <div className="flex justify-center">
+                <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={handleGoogleError}
+                    theme="outline"
+                    size="large"
+                    shape="rectangular"
+                    text="signin_with"
+                    width="300"
+                    logo_alignment="center"
+                />
+            </div>
         </div>
         </div>
   );
